@@ -1,4 +1,4 @@
-import{r as g,j as r}from"./index-Do2ZMMXV.js";const L=[{n:"AI 1",ai:!0,c:`def calculate_average(numbers):
+import{r as g,j as r}from"./index-CT74jkUn.js";const L=[{n:"AI 1",ai:!0,c:`def calculate_average(numbers):
     if not numbers:
         return 0
     total = sum(numbers)
