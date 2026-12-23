@@ -16,20 +16,23 @@ function frame() {
 export const wake = () => { if (!raf) raf = requestAnimationFrame(frame) }
 
 // A quick, eased travel to a place on the page. Long trips take only slightly longer than short ones.
-export function glideTo(top, ms) {
-  cancelAnimationFrame(gliding); gliding = 0
+let held = false // a held trip can't be interrupted, so it never stops halfway
+export const isGliding = () => gliding !== 0
+export function glideTo(top, ms, hold = false) {
+  cancelAnimationFrame(gliding); gliding = 0; held = hold
   const from = scrollY, to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - innerHeight)), far = Math.abs(to - from) / innerHeight
   const time = ms ?? Math.min(1150, 520 + far * 80)
-  if (still() || !time || far < 0.01) { scrollTo({ top: to, behavior: 'instant' }); return }
+  if (still() || !time || far < 0.01) { scrollTo({ top: to, behavior: 'instant' }); held = false; return }
   const t0 = performance.now()
   const go = (now) => {
     const t = Math.min(1, (now - t0) / time), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
     scrollTo({ top: from + (to - from) * e, behavior: 'instant' })
     gliding = t < 1 ? requestAnimationFrame(go) : 0
+    if (t >= 1) held = false
   }
   gliding = requestAnimationFrame(go)
 }
-const stop = () => { cancelAnimationFrame(gliding); gliding = 0 }
+const stop = () => { if (held) return; cancelAnimationFrame(gliding); gliding = 0 }
 if (typeof window !== 'undefined') ['wheel', 'touchstart', 'keydown'].forEach((k) => addEventListener(k, stop, { passive: true }))
 
 export function useFlow(fn) {

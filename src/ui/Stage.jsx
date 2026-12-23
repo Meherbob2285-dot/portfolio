@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { projects } from '../data'
 import { useFlow, glideTo, wake, place, still, clamp, mix, ease, topOf } from './flow'
+import { useSnap } from './snap'
 import Visual from './Visual'
 
 const N = projects.length
@@ -19,6 +20,9 @@ export default function Stage({ start }) {
     glideTo(topOf(wrap.current) + vh * (OPEN + EACH * (i + 0.5)), smooth ? undefined : 0)
   }, [])
   useEffect(() => { if (start === 'work') goTo(place.at, false) }, [start, goTo])
+
+  const firstStop = useCallback(() => topOf(wrap.current) + innerHeight * (OPEN + EACH * 0.5), [])
+  useSnap(firstStop)
 
   // The rolling line and the band behind the portrait move as one.
   useEffect(() => {
