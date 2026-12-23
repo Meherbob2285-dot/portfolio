@@ -206,7 +206,7 @@ html.held{overflow:hidden;scrollbar-gutter:stable}
   .staff,.ks .side,.tops,.jside{border-left:0;border-top:1px solid var(--rule)}.map,.tree{grid-column:auto}.code+.code{border-left:0;border-top:1px solid var(--rule)}
   .jars{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--rule)}.jars button{flex:none;border:0}.ops{height:300px}.globe{height:min(92vw,520px);min-height:0}.cloud{height:min(86vw,440px)}.staff .btn,.jside .btn{margin-top:0}
   .dhead,.split,.skh,.more{grid-template-columns:minmax(0,1fr)}.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}.groups>div{grid-template-columns:minmax(0,1fr)}
-  .grid thead td,.cols{--k:130px}.grid thead td{width:130px}.cols{grid-template-columns:130px repeat(9,minmax(0,1fr))}.cols i{margin-inline:3px;border-radius:18px}.grid thead th{writing-mode:vertical-rl;transform:rotate(180deg);height:150px;padding:0;text-align:left;font-size:14px}.grid thead a{white-space:nowrap}
+  .grid thead td,.cols{--k:130px}.grid thead td{width:130px}.cols{grid-template-columns:130px repeat(9,minmax(0,1fr))}.cols i{margin-inline:3px;border-radius:18px}.grid thead th{position:relative;height:150px;padding:0;font-size:14px}.grid thead a{position:absolute;left:50%;bottom:0;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);white-space:nowrap}
   .steps ol{grid-template-columns:minmax(0,1fr);gap:30px}.steps ol::before,.steps ol::after{left:6px;right:auto;top:8px;bottom:12px;width:2px;height:auto}.steps ol::after{transform:scaleY(var(--t,1))}.steps li{padding:0 0 0 38px}.steps li::before{top:6px}
 }
 @media(max-width:799px){
