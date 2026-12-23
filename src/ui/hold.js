@@ -3,7 +3,7 @@
 // already scrolling, so the page is made unscrollable for that moment instead.
 const REST = 90 // a pause this long (ms) separates two swipes
 const QUIET = 4 // this many still checks in a row, 50 ms apart, and the old swipe is over
-const LONGEST = 2600 // after this, any real push counts as a new swipe
+const LONGEST = 4500 // after this, any real push counts as a new swipe
 let on = false, from = 0, until = 0, timer = 0, last = 0, speed = 0, rises = 0, quiet = 0
 
 export const isHeld = () => on
