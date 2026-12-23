@@ -1,199 +1,255 @@
-// src/data.js
+// Everything you would want to edit by hand lives in this file.
 
-export const contactInfo = {
-  email: "meherbob22@gmail.com",
-  phone: "+65 8590 1561",
-  linkedin: "https://www.linkedin.com/in/meher-bob"
+export const me = {
+  email: 'meherbob22@gmail.com',
+  phone: '+65 8590 1561',
+  linkedin: 'https://www.linkedin.com/in/meher-bob',
+  github: 'https://github.com/Meherbob2285-dot',
+  resume: './Bob_Meher_Resume.pdf',
 };
 
-export const skills = [
+// Status rule from the real Shelfie dashboard
+export const shelfStatus = (gaps) => (gaps >= 5 ? 'Stockout' : gaps >= 2 ? 'Low' : 'OK');
+
+export const projects = [
   {
-    category: "Frontend Development",
-    icon: "fa-laptop-code",
-    color: "#00bfff",
-    items: ["React", "HTML/CSS", "JavaScript", "Bootstrap", "Tailwind", "Figma", "ExoPlayer", "Responsive UI", "MVVM","Typescript"]
+    id: 'kidshield',
+    name: 'KidShield',
+    line: 'Blurs harmful images before a child sees them',
+    colour: '#F2D2CD', deep: '#9C5148', kind: 'Vision',
+    period: 'January to May 2026',
+    role: 'Visual model lead, 50.021 Artificial Intelligence at SUTD',
+    award: 'Won the CloudsineAI Artificial Intelligence Award',
+    lead: 'A Chrome extension that checks every picture on a page and blurs the harmful ones before a child gets a proper look. I trained the vision model and wired it all the way into the browser.',
+    code: 'https://github.com/Meherbob2285-dot/Kidshield-Visual-Model',
+    demo: 'Run the extension',
+    demoLead: 'Scan the page, then move the two thresholds and watch what gets through. A stricter shield also blurs innocent pictures, which is the trade-off I had to tune.',
+    demoNote: 'The probabilities are made up for this demo, and nothing harmful is ever loaded. The thresholds and the blur rule are the ones in the extension.',
+    facts: [['0.8725', 'macro F1 across four classes'], ['0.946', 'F1 on explicit content'], ['~88,000', 'video frames used in training'], ['70 min', 'of training on one Kaggle T4 GPU']],
+    did: [
+      'Fine-tuned ViT-Base/16 with the first eight encoder blocks frozen and the last four trained at a slower rate than the new classification head.',
+      'Split the data by video, not by frame, so near-identical frames never leaked from training into testing.',
+      'Handled uneven classes with weighted sampling and inverse-frequency loss weights.',
+      'Exported to TorchScript, served it from a Flask API, and wrote the extension logic that blurs a picture in place.',
+    ],
+    how: ['A picture loads on the page', 'The extension sends it to Flask', 'ViT reads it as 196 patches', 'Four class scores come back', 'Over the threshold? Blur it'],
+    honest: 'Violence is the hardest class, at F1 0.83. A single frame can’t show motion, so a hug and a grapple can look alike. If the API is down, pictures show normally.',
+    tech: ['Python', 'PyTorch', 'Vision Transformers', 'TorchScript', 'Flask', 'JavaScript', 'Chrome extensions'],
   },
   {
-    category: "Backend Development",
-    icon: "fa-server",
-    color: "#8080ff",
-    items: ["Python", "Java", "C(Beginner)", "Flask", "Node.js", "Spring Boot", "REST API", "JWT", "OpenAI API", "Session Tokens", "Email Authentication", "TorchScript"]
+    id: 'jepa',
+    name: 'Market JEPA',
+    line: 'Learns the state of the market without being told what to look for',
+    colour: '#F5DDC8', deep: '#96602F', kind: 'Research',
+    period: 'September 2026 to now',
+    role: 'Predictor and training loop, six-person SUTD capstone with Singularity Technologies',
+    lead: 'A model that learns the state of the market without being told what to look for. It reads 60 days, then predicts a summary of what comes next instead of guessing prices. I own the predictor, the training loop and the tool we use to see what the model learned.',
+    demo: 'Train it live',
+    demoLead: 'This is a tiny JEPA, training live in your browser. It has an easy way to cheat: map everything to one point and be right every time. Turn off SIGReg and watch it do that.',
+    demoNote: 'Trained on an invented price series, with a network of just 134 weights. The real model and its results are not shown here.',
+    facts: [['60 days', 'of market history in each window'], ['19', 'daily features going in'], ['5, 10, 20', 'days ahead it predicts'], ['426', 'tests around the predictor work']],
+    did: [
+      'Built the predictor, with a separate learned embedding for each horizon, and a training loop that can stop and resume.',
+      'Added SIGReg, which pushes the embeddings towards a round, spread-out cloud so the model can’t cheat.',
+      'Built Probe Explorer, an interface that shows what each layer of the encoder can and can’t read out at every checkpoint.',
+      'Set simple baselines to beat before any result counts.',
+    ],
+    how: ['Read a 60-day window', 'Encode it as a point', 'Predict where the future lands', 'Compare with the real future', 'Keep the cloud from collapsing'],
+    honest: 'This is research in progress. The early lesson was that the model starts to overfit quickly, so the team is improving the encoder and gathering more data before tuning my part.',
+    tech: ['Python', 'PyTorch', 'Self-supervised learning', 'Google Colab', 'GitHub CI'],
   },
   {
-  category: "Database, Cloud & Machine Learning",
-  icon: "fa-brain",
-  color: "#ff80bf",
-  items: ["Kaggle", "MongoDB", "Firebase", "NoSQL", "SQL", "RTMP/HLS", "AWS", "Docker", "Cloud Hosting", "XGBoost", "LightGBM", "PyTorch", "scikit-learn", "pandas", "NumPy", "Tableau", "Amplitude", "NDCG / Ranking Metrics", "ViT / Transformers", "FastAPI"]
+    id: 'shelfie',
+    name: 'Shelfie',
+    line: 'Tells shop staff when a shelf runs empty',
+    colour: '#F2E7C6', deep: '#7C6722', kind: 'IoT and cloud',
+    period: 'October to December 2026',
+    role: 'Vision model, cloud inference and staff dashboard. Team of four, 50.046 Cloud Computing and IoT at SUTD',
+    lead: 'A small clip-on camera that tells shop staff which shelf needs restocking. It waits for the shopper to leave, takes one photo, and finds the gaps.',
+    video: 'ZB3ZnGQMv8o',
+    demo: 'Empty the shelf',
+    demoLead: 'Take a few products. The camera stays off while you’re there, takes one photo once you stop, and staff get an alert.',
+    demoNote: 'A simulation of the full loop. The status rule is the one our dashboard uses: up to 1 gap is OK, 2 to 4 is Low, 5 or more is a Stockout.',
+    facts: [['$15 to $25', 'in parts for each shelf'], ['92%', 'precision reported for the gap detector'], ['90%', 'recall, on 671 unseen photos'], ['0', 'photos taken while someone is browsing']],
+    did: [
+      'Chose and stress-tested the gap detector, a YOLO11n model, on real shelf photos.',
+      'Packed it in a Flask container and put it behind a serverless SageMaker endpoint.',
+      'Built the staff dashboard with live low-stock and stockout alerts.',
+      'Found that the detector misses shelves that are almost bare, and added a comparison with a photo of the full shelf.',
+    ],
+    how: ['Sensors notice a shopper', 'The shopper leaves', 'An ESP32-CAM takes one photo', 'SageMaker finds the gaps', 'Staff get an alert'],
+    honest: 'We used an existing open model instead of training our own, so its precision and recall come from its authors. Our work was the system around it.',
+    tech: ['Python', 'YOLO', 'Flask', 'Docker', 'AWS', 'SageMaker', 'IoT', 'JavaScript'],
   },
   {
-    category: "Tools & Methods",
-    icon: "fa-toolbox",
-    color: "#ffbf00",
-    items: ["Git/GitHub", "Docker Compose", "Agile Workflows", "Feature Branching", "CI/CD", "OOP", "Design Patterns", "API Integration", "Rhino", "Figma", "Canva"]
-  }
+    id: 'pickleforensics',
+    name: 'PickleForensics',
+    line: 'Finds the hidden code inside a poisoned AI model',
+    colour: '#DDE6CB', deep: '#587039', kind: 'Security research',
+    period: 'July 2026 to now',
+    role: 'Research with Prof. Ezekiel Soremekun at SUTD',
+    lead: 'Many AI models are shared as Python pickles, and a pickle can run code the moment you open it. Most scanners give a yes or no. This prototype points to the exact instruction that makes a file dangerous, then cuts it out.',
+    demo: 'Inspect a model file',
+    demoLead: 'Pick a file and read it one instruction at a time. A list-based scanner knows a few bad names. PickleForensics learns the shape of the attack.',
+    demoNote: 'Shortened listings, written for this page. Nothing here is a real payload and nothing is executed.',
+    facts: [['6', 'attack types tested'], ['3', 'of them missed by the PickleScan baseline'], ['30 of 30', 'payloads cut out in the repair test'], ['158', 'features read from each file']],
+    did: [
+      'Built the full prototype: dataset, feature extraction, baseline, decision tree and repair.',
+      'Got a rule a person can read and act on, instead of a score.',
+      'Used that rule to find and remove the malicious span from the file.',
+      'Now working on DynaHug, the larger study, tracing which system calls real malicious models make.',
+    ],
+    how: ['Disassemble the pickle', 'Find what it imports', 'Check whether it is called', 'Explain the pattern', 'Cut that span out'],
+    honest: 'The prototype scored a perfect F1, on 140 files I generated myself. The good and bad files look very different, so it shows that the idea works, not that it is ready for the wild.',
+    tech: ['Python', 'scikit-learn', 'PyTorch', 'fickling', 'pandas', 'Security research'],
+  },
+  {
+    id: 'matchandgo',
+    name: 'Match & Go!',
+    line: 'Ranks 500 cities around the trip you want',
+    colour: '#CBE3D7', deep: '#33705A', kind: 'Machine learning',
+    period: 'January to May 2026',
+    role: 'Model lead, team of four, 50.038 Computational Data Science at SUTD',
+    lead: 'Tell it your budget, your weather and what you like doing, and it ranks 500 cities for you. I built the scoring baseline, the learned ranker and the training pipeline behind it.',
+    code: 'https://github.com/Meherbob2285-dot/match-and-go',
+    video: 'h9minzBS5XQ',
+    demo: 'Plan a trip',
+    demoLead: 'Every dot is one of the project’s 500 cities. Change what you want and all of them are scored again, right here in your browser.',
+    demoNote: 'This runs the rule-based scorer on the real city catalogue, using yearly average temperatures. The trained ranker needs its Python backend, which you can see in the video.',
+    facts: [['0.9588', 'NDCG@5 on 500 unseen users'], ['2.5 million', 'user and city pairs in training'], ['500', 'cities ranked for every request'], ['7', 'traveller personas behind the synthetic users']],
+    did: [
+      'Wrote the weighted baseline, then used its rankings to train an XGBoost LambdaRank model on 2.5 million pairs.',
+      'Split by user so nobody appeared in both training and testing.',
+      'Wrote NDCG, MRR and Precision@K from scratch and ran a six-way ablation study.',
+      'Connected the ranker to a FastAPI backend and React questionnaire.',
+    ],
+    how: ['You answer six questions', 'Each city gets five sub-scores', 'The ranker orders all 500', 'The top three come back', 'Each one says why it fits'],
+    honest: 'We had no real users, so the ranker learned from labels made by the baseline. The score shows it generalises to new profiles, not that real travellers would agree.',
+    tech: ['Python', 'XGBoost', 'LightGBM', 'FastAPI', 'React', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    id: 'airlab',
+    name: 'AirLab',
+    line: 'Turns NASA’s view of the air into music',
+    colour: '#C8E0E7', deep: '#2D6A7B', kind: 'Data and sound',
+    period: 'November 2026',
+    role: 'Team of four, NASA Space Apps Challenge 2026. I built Carbon Currents, the CO₂ exhibit',
+    lead: 'An orbital gallery that turns NASA views of the air into music, so people who can’t see the maps can still hear pollution build and carbon flow. We made it for the Earth Information Jukebox challenge.',
+    live: 'https://sonification-earth-jukebox.vercel.app',
+    liveLabel: 'Visit the gallery',
+    shot: './airlab.jpg',
+    shotAlt: 'The AirLab gallery: a floating screen of swirling aerosols above the curve of the Earth',
+    demo: 'Drop a pin and listen',
+    demoLead: 'One rule: the piano speeds up as CO₂ rises and slows down as it falls. Click anywhere on the globe, or pick a place, and press play.',
+    demoNote: 'A small remake of Carbon Currents. The CO₂ here is a simulation written for this page, not NASA data.',
+    facts: [['4', 'NASA views of the air, one per teammate'], ['30 to 260', 'beats per minute, from falling to rising'], ['1 weekend', 'from brief to working gallery'], ['Keyboard', 'narration and screen reader support throughout']],
+    did: [
+      'Designed the sound rule for carbon dioxide. I tried loudness and several instruments first, then settled on one piano whose tempo follows the change.',
+      'Built the Carbon Currents exhibit: flow streams, place search and pins you can drop anywhere.',
+      'Kept narration, keyboard control and screen reader support as requirements from the start.',
+    ],
+    how: ['Pick a place on Earth', 'Read how fast CO₂ is changing', 'Turn the change into tempo', 'Lean the sound with the wind', 'Play it on one piano'],
+    honest: 'I built Carbon Currents on a simulation modelled on NASA’s DYAMOND CO₂ visualisation. Swapping in the real gridded data is the next step.',
+    tech: ['JavaScript', 'Three.js', 'Web Audio', 'Python', 'FastAPI', 'Accessibility'],
+  },
+  {
+    id: 'parceleye',
+    name: 'ParcelEye',
+    line: 'Alerts you the moment your parcel leaves the shelf',
+    colour: '#CBD8EF', deep: '#40609C', kind: 'Mobile and vision',
+    period: 'January to May 2025',
+    role: 'Mobile app project at SUTD',
+    lead: 'An Android app for shared parcel shelves. A camera follows each parcel, and if yours leaves the frame your phone tells you straight away.',
+    video: 'AyHTwdvniBE',
+    demo: 'Move a parcel out of view',
+    demoLead: 'Drag a parcel outside the camera frame and watch the phone.',
+    demoNote: 'A simulation of the tracking and the alert. The real app used SAM 2.1 on a live stream.',
+    facts: [['SAM 2.1', 'follows each parcel, pixel by pixel'], ['Live', 'annotated video in the app'], ['3', 'services: app, API and AI server'], ['Push', 'alert when a parcel disappears']],
+    did: [
+      'Tracked parcels in real time with Meta’s Segment Anything Model 2.1.',
+      'Streamed the annotated camera feed to the app with FFmpeg and Nginx.',
+      'Sent alerts through Firebase when a parcel left the frame.',
+      'Checked users with their SUTD email.',
+    ],
+    how: ['A camera watches the shelf', 'SAM 2.1 outlines each parcel', 'Video streams to the app', 'A parcel leaves the frame', 'The owner’s phone buzzes'],
+    honest: 'Live video over HLS always lags by a few seconds. The alert is sent separately, so it doesn’t have to wait for the picture.',
+    tech: ['Java', 'Android', 'Flask', 'Spring Boot', 'OpenCV', 'SAM 2.1', 'Firebase', 'Docker', 'AWS', 'MongoDB'],
+  },
+  {
+    id: 'ascenda',
+    name: 'Ascenda Hotels',
+    line: 'Books hotels, typos and slow suppliers included',
+    colour: '#D6D1EE', deep: '#5E53A0', kind: 'Full stack',
+    period: 'May to August 2025',
+    role: 'Full-stack team project with Ascenda',
+    lead: 'A hotel booking site built with an industry partner, from search box to payment. It forgives typos, waits patiently for slow suppliers and takes the booking through Stripe.',
+    video: 'Q79fLEAsttA',
+    demo: 'Search with a typo',
+    demoLead: 'Misspell a city, pick a match, and watch prices arrive in batches.',
+    demoNote: 'The fuzzy search is real and runs on 500 cities. The hotels and prices are samples.',
+    facts: [['3', 'services: users, bookings and hotels'], ['Stripe', 'for secure payment'], ['Leaflet', 'maps for hotel locations'], ['Docker', 'Compose to run it all together']],
+    did: [
+      'Built search that copes with typos and half-finished names.',
+      'Polled slow supplier prices and showed results as they came in.',
+      'Split users, bookings and hotels into separate services, tested together.',
+      'Earned high marks from faculty and Ascenda’s own graders for code, architecture and design.',
+    ],
+    how: ['Type a destination', 'Match it, typos and all', 'Ask suppliers for prices', 'Keep asking until they finish', 'Book and pay'],
+    tech: ['React', 'Node.js', 'MongoDB', 'Docker', 'Stripe', 'REST APIs', 'Leaflet'],
+  },
+  {
+    id: 'codetwins',
+    name: 'Code Origins',
+    line: 'Tells AI-written code from a beginner’s',
+    colour: '#E6D2E4', deep: '#814C7C', kind: 'Research',
+    period: 'May to August 2025',
+    role: 'Undergraduate research (UROP), SUTD',
+    lead: 'Ask an AI for the same program ten times and the answers start to look related. I measured that resemblance to tell AI code from code written by beginners.',
+    demo: 'Compare two programs',
+    demoLead: 'The tree groups snippets by how much wording they share. Pick any two to compare them, or rewrite one and watch the tree move.',
+    demoNote: 'Six short samples written for this page. The BLEU scores and the clustering are calculated live.',
+    facts: [['90%+', 'accuracy telling AI code from beginners’ code'], ['3×', 'more unique tokens in human code'], ['2', 'text distances compared'], ['1', 'family tree per assignment']],
+    did: [
+      'Measured how alike two programs are with BLEU and Fahrenberg text distance.',
+      'Grouped submissions with hierarchical clustering and drew the family trees.',
+      'Compared vocabulary, and found people use far more varied names and words than AI does.',
+    ],
+    how: ['Split code into tokens', 'Score every pair', 'Join the closest two', 'Repeat until one tree is left', 'Look for the tight cluster'],
+    honest: 'The comparison was with beginners’ submissions. Experienced programmers write more alike, so they would be harder to separate from AI.',
+    tech: ['Python', 'scikit-learn', 'Clustering', 'BLEU', 'Matplotlib'],
+  },
 ];
 
 export const experience = [
   {
-    id: "covalent",
-    role: "Data Analyst Intern",
-    company: "Covalent Capital Pte. Ltd., Singapore",
-    period: "May 2026 - Aug 2026",
-    summary: "Supporting data operations and product analytics in a fintech capital markets environment.",
-    overview: "Joining Covalent Capital's team as a Data Analyst Intern to apply data analytics and AI skills in a real-world capital markets environment. Contributing to data operations and product intelligence across the company's Nucleus and OMAS platforms, with exposure to debt capital markets and bond issuance workflows.",
-    responsibilities: [
-      "Analysis and reporting on bond issuance data using Covalent's Nucleus and OMAS platforms.",
-      "Contribution to data operations tasks including data cleaning, structuring, and visualisation.",
-      "Support for product analytics and internal reporting workflows.",
-      "Potential involvement in AI-related tooling, including work adjacent to the IRIS document analysis product."
-    ],
-    impact: "Deriving actionable insights from bond issuance data and investor behaviour patterns to support the team's data operations and product intelligence goals.",
-    technicalSkills: "Proficiency in Python and SQL for data extraction, cleaning, and analysis. Experience with data visualisation tools such as Tableau and Figma. Familiarity with REST APIs and handling structured datasets. Exposure to React and Node.js for understanding full-stack data pipelines. Working knowledge of analytics platforms (Amplitude) and database systems including MySQL and MongoDB."
+    company: 'DynaHug, SUTD', place: 'Singapore', role: 'Research Assistant', when: 'Sep 2026 to now', year: 2026,
+    points: ['Researching how malicious AI models on Hugging Face can be detected, and explained, from what they do when they load. Supervised by Prof. Ezekiel Soremekun.', 'Analysing 17,000+ system-call traces, and building the ground truth by running known payloads in a sandboxed cloud machine.', 'Benchmarking statistical debugging methods on how quickly they point to the exact call behind an attack.'],
   },
   {
-    id: "accenture",
-    role: "Software Engineering Intern",
-    company: "Accenture, Singapore",
-    period: "Aug 2025 - Dec 2025",
-    summary: "Contributing to a centralized government portal for agencies like HDB, JTC, and PUB.",
-    overview: "Operating within the Phase 3 Integrations team for a large-scale Singapore government digital transformation project. The goal is to build a centralized online portal unifying services for agencies such as HDB, JTC, and PUB.",
-    responsibilities: [
-      "Designed comprehensive test cases for portal functions, covering standard user flows and edge scenarios to ensure robustness.",
-      "Documented critical meeting minutes and change rationales for Application Maintenance Support (AMS) audits.",
-      "Created visual process flow diagrams to simplify complex system workflows, bridging the gap between technical and non-technical stakeholders.",
-      "Automated onboarding emails for new joiners, reducing manual administrative overhead."
-    ],
-    impact: "Enhanced the quality assurance process by reducing functionality failure risks and improved team efficiency through process automation and clear documentation."
+    company: 'Covalent Capital', place: 'Singapore', role: 'Data Analyst Intern', when: 'May to Aug 2026', year: 2026,
+    points: ['Analysed and reported on bond issuance data across the Nucleus and OMAS platforms.', 'Cleaned, structured and visualised complex datasets for product analytics and reporting.', 'Supported AI tools for reading and analysing documents in the IRIS product.'],
   },
   {
-    id: "tbo",
-    role: "Data Analyst Intern",
-    company: "TBO.com, Gurugram, India",
-    period: "Jul 2024 - Aug 2024",
-    summary: "Optimized user booking flows through behavioral analysis of 50K+ sessions.",
-    overview: "Tasked with analyzing user behavior on the travel booking platform to identify friction points and optimize conversion rates.",
-    responsibilities: [
-      "Conducted in-depth behavioral analysis using Amplitude on over 50,000 user sessions.",
-      "Mapped user journeys to identify key drop-off pages in the booking funnel.",
-      "Collaborated with the product team to propose data-driven UI/UX improvements."
-    ],
-    impact: "Contributed actionable insights to the Chief Product Officer (CPO) that led to targeted optimizations in the booking flow. Received direct commendation for high-impact analysis."
+    company: 'Accenture', place: 'Singapore', role: 'Software Engineering Intern', when: 'Aug to Dec 2025', year: 2025,
+    points: ['Wrote test cases for a government HR system, covering everyday use and edge cases.', 'Automated onboarding tasks and leave logging.', 'Drew process maps that made complicated workflows readable, and documented changes for audits.'],
   },
   {
-    id: "redlotus",
-    role: "Graphic Designer",
-    company: "The Red Lotus, Singapore",
-    period: "Apr 2021 - Dec 2023",
-    summary: "Created visual campaigns promoting sustainable menstrual practices for a non-profit organisation.",
-    overview: "Volunteered as a Graphic Designer for The Red Lotus, a non-profit organisation advocating for sustainable menstrual health practices. Developed and executed visual campaigns to raise awareness and drive community engagement.",
-    responsibilities: [
-      "Created visual campaigns on sustainable menstrual practices, communicating complex topics in an accessible and impactful way.",
-      "Developed design strategies that increased audience engagement by 40%.",
-      "Collaborated with the team to ensure consistent brand identity across all campaign materials."
-    ],
-    impact: "Increased engagement by 40% through targeted design strategy, amplifying the organisation's reach and awareness of sustainable menstrual practices."
+    company: 'TBO.com', place: 'Gurugram', role: 'Data Analyst Intern', when: 'Jul to Aug 2024', year: 2024,
+    points: ['Studied how people moved through the booking site using Amplitude.', 'Found the pages where they gave up, and took the findings to the Chief Product Officer.', 'Received a direct commendation for the work.'],
   },
   {
-    id: "bobair",
-    role: "Graphic Design Intern",
-    company: "Bob Air Travel Services, New Delhi, India",
-    period: "Nov 2020 - Dec 2022",
-    summary: "Designed digital marketing assets for a travel agency, boosting online engagement significantly.",
-    overview: "Interned at Bob Air Travel Services, a travel agency based in New Delhi, creating engaging digital design assets for online marketing campaigns. Developed cohesive visual identities for seasonal travel campaigns to strengthen brand presence across multiple digital platforms.",
-    responsibilities: [
-      "Created engaging digital designs for online marketing across social media and digital platforms.",
-      "Developed design strategies that contributed to a measurable increase in online engagement.",
-      "Supported the marketing team with creative assets for various travel packages and promotions."
-    ],
-    impact: "Increased engagement by 40% through design strategy, directly contributing to improved online marketing performance for the agency."
-  }
+    company: 'Bob Air Travel Services', place: 'New Delhi', role: 'Graphic Design Intern', when: 'Jan 2021 to Dec 2022', year: 2021,
+    points: ['Created seasonal campaign designs for social media and the web.', 'Raised online engagement by 40%.'],
+  },
 ];
 
-export const projects = [
-  {
-    id: "matchandgo",
-    title: "Match & Go! — Multi-modal Travel Recommender",
-    subtitle: "Learning-to-Rank ML System with Full-Stack Integration",
-    period: "Jan 2026 – May 2026",
-    tech: ["Python", "XGBoost", "LightGBM", "FastAPI", "React", "Vite", "TypeScript", "Tailwind CSS"],
-    overview: "A full-stack multimodal travel recommendation system that ranks 500 global destinations against personalised user preferences using a trained learning-to-rank model. Built as part of 50.038 Computational Data Science at SUTD, with my role as Model Lead covering the end-to-end ML pipeline.",
-    architecture: "The system combines a two-stage ranking approach: a rule-based V1 scorer generates synthetic training labels, which are used to train a V2 XGBoost LambdaRank model. A FastAPI backend serves real-time recommendations, integrated with a React + Vite frontend. The training pipeline is fully automated across 7 steps, from synthetic user generation to ablation study.",
-    features: [
-      "Trained an XGBoost LambdaRank model (rank:ndcg objective) on 2,500,000 user-destination pairs across 500 global cities, achieving NDCG@5 of 0.9588 on a held-out test set of 500 unseen users.",
-      "Engineered a synthetic dataset of 5,000 user profiles across 7 persona archetypes, sampled from realistic distributions informed by EDA, with a train/val/test split on user_id to prevent data leakage.",
-      "Built a FastAPI backend with a POST /recommend endpoint that accepts user preference JSON and returns top-3 ranked destinations with match scores and personalised explanations in real time.",
-      "Implemented 3 evaluation metrics from scratch — NDCG@K, MRR, and Precision@K — and ran a 6-condition ablation study retraining the model with each feature zeroed out.",
-      "Developed a React + TypeScript + Tailwind CSS frontend with a 6-question questionnaire, animated loading states, and destination cards displaying match scores, highlights, and landmark imagery."
-    ],
-    infrastructure: "End-to-end training pipeline orchestrated via run_training.py with CLI flags for resuming interrupted runs. Model exported as v2_ranker.pkl. Backend served via Uvicorn. Data sourced from Meteostat API and 3 Kaggle datasets.",
-    results: "Achieved NDCG@5 of 0.9588 on 500 unseen test users. MRR of 1.0000 across both V1 and V2, with Precision@3 of 0.3333. Ablation study revealed high feature correlation under synthetic training conditions, with the removal of visual_score uniquely improving NDCG to 1.0000, indicating noise introduced under synthetic data."
-  },
-  {
-    id: "kidshield",
-    title: "KidShield — Multi-Modal AI Child Safety System",
-    subtitle: "Vision Transformer for Real-Time Harmful Content Detection",
-    period: "Jan 2026 – May 2026",
-    tech: ["Python", "PyTorch", "ViT-Base/16", "Flask", "JavaScript", "Chrome Extension API", "TorchScript"],
-    overview: "An AI-powered child safety system that detects harmful visual content in real time within the browser, built as part of 50.021 Artificial Intelligence at SUTD. My contribution was the visual model component — a fine-tuned Vision Transformer that classifies images into four categories and triggers in-place blurring through a Chrome extension.",
-    architecture: "A fine-tuned ViT-Base/16 backbone (pretrained on ImageNet-21k) with encoder blocks 0–7 frozen and blocks 8–11 trainable, plus a custom MLP classification head (768→256→4). The model is exported via TorchScript and served through a Flask REST API. A Chrome Manifest V3 extension scans all images ≥100×100px on page load, POSTing base64-encoded images to the API and applying CSS blur to flagged content.",
-    features: [
-      "Fine-tuned ViT-Base/16 on ~88,000 video frames across 4 harmful content classes (explicit, safe NSFW, violent, safe RWF), achieving macro F1 of 0.8725 and 0.9461 F1 on explicit content detection.",
-      "Applied video-level train/val/test splitting (70/15/15) to prevent data leakage from temporally correlated frames, with inverse-frequency class weighting and WeightedRandomSampler to handle class imbalance.",
-      "Trained with AdamW using differential learning rates (backbone: 2×10⁻⁵, head: 1×10⁻⁴), mixed precision (FP16), cosine annealing, and gradient clipping. Best checkpoint at epoch 15 out of 30.",
-      "Built a Flask REST API (POST /predict) serving TorchScript model with base64 JPEG input, returning label, confidence, per-class probabilities, and inference latency.",
-      "Chrome extension applies CSS blur (filter: blur(18px)) with a KidShield badge when explicit confidence ≥55% or violent confidence ≥45%, using per-class thresholds rather than argmax for more nuanced decisions."
-    ],
-    infrastructure: "Trained on Kaggle T4 GPU (16GB VRAM) over ~70 minutes. Model exported as kidshield_vit_scripted.pt (344MB). Data sourced from HuggingFace (deepghs/nsfw_detect, 28,000 images) and Kaggle RWF-2000 dataset (1,000 clips, 10,000 frames). Backend fail-open: images display normally if API is unavailable.",
-    results: "Achieved 87.52% accuracy and macro F1 of 0.8725 on the validation set. Per-class F1: Explicit 0.9461, Safe NSFW 0.9141, Violent 0.8309, Safe RWF 0.7989. The explicit class F1 of 0.9461 exceeds CNN baselines on the binary NSFW subtask, despite the harder 4-class formulation. Gap vs. binary-only models is attributed to the increased task difficulty and lack of temporal context for single-frame violence detection."
-  },
-  {
-    id: "parceleye",
-    title: "ParcelEye Mobile App",
-    subtitle: "AI-Driven Parcel Tracking & Anti-Theft Solution",
-    videoID: "AyHTwdvniBE",
-    tech: ["Android Studio", "Flask", "OpenCV", "SAM 2.1", "Firebase", "Nginx"],
-    overview: "An Android application designed to reduce parcel theft at collection points. It uses a surveillance camera and AI to track parcels in real-time, sending push notifications if a parcel becomes untraceable.",
-    architecture: "The system utilizes a microservices approach involving an Android App (Client), a Spring Boot API (Middleman), and a Python Flask AI Server. Nginx acts as a proxy server and RTMP handler.",
-    features: [
-      "Real-time object tracking using Meta's Segment Anything Model 2.1 (SAM 2).",
-      "HLS live streaming via FFmpeg and Nginx, allowing users to view AI-annotated feeds with low latency.",
-      "Push notifications via Firebase Cloud Messaging (FCM) triggered when parcels leave the camera frame.",
-      "Secure user authentication using SUTD email verification."
-    ],
-    infrastructure: "The AI server is hosted on AWS EC2 (Ubuntu), containerized with Docker for consistent deployment. The backend utilizes MongoDB for user data storage.",
-    results: "Successfully demonstrated accurate tracking of objects and immediate push notification delivery. Addressed latency challenges inherent in HLS streaming."
-  },
-  {
-    id: "Ascenda — hotel-booking",
-    title: "Ascenda - Hotel Booking Platform",
-    subtitle: "Full-Stack Microservices Architecture",
-    videoID: "Q79fLEAsttA",
-    tech: ["React", "Node.js", "Docker", "Microservices", "Stripe", "MongoDB"],
-    overview: "A full-stack hotel booking platform developed to handle complex search queries, user authentication, and secure payments.",
-    architecture: "Built on a microservices architecture separating the User Service, Booking Service, and Hotel Service. These services communicate via REST APIs and are containerized using Docker.",
-    features: [
-      "Fuzzy Search implementation to handle typos and partial matches for destinations.",
-      "Polling mechanism to handle long-running price retrieval requests from upstream APIs.",
-      "Interactive map integration using Leaflet for hotel location visualization.",
-      "Secure payment processing integrated with Stripe."
-    ],
-    infrastructure: "The application uses a distributed system approach with Docker Compose orchestrating the various microservices and MongoDB instances.",
-    results: "Achieved a robust system capable of handling concurrent user requests and maintaining data consistency across services through rigorous integration testing."
-  },
-  {
-    id: "urop-research",
-    title: "AI Code Detection Research",
-    subtitle: "Undergraduate Research Opportunities Programme",
-    tech: ["Python", "Machine Learning", "BLEU Score", "Clustering", "Scikit-learn"],
-    overview: "Research investigating methods to distinguish between human-written code and code generated by AI tools like ChatGPT and GitHub Copilot.",
-    architecture: "The study treats code as text, utilizing Natural Language Processing (NLP) techniques. It employs Hierarchical Agglomerative Clustering to group submissions based on similarity metrics.",
-    features: [
-      "Implementation of BLEU (bilingual evaluation understudy) distance metric.",
-      "Implementation of Fahrenberg distance (global distance) to analyze n-gram frequencies.",
-      "Visualization of code clusters using dendrograms to identify plagiarism and AI generation patterns.",
-      "Lexical analysis comparing unique token counts between human and AI code."
-    ],
-    infrastructure: "Python-based data analysis pipeline using libraries such as Scikit-learn for clustering and Matplotlib for visualizing MDS scatter plots.",
-    results: "Achieved over 90% accuracy in distinguishing AI-generated code from novice programmer submissions. Found that human code exhibits significantly higher lexical diversity (3x more unique tokens) than AI code."
-  },
+// Shown as grouped lists under the skills chart.
+export const skillGroups = [
+  ['Languages', ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'HTML and CSS']],
+  ['Machine learning', ['PyTorch', 'scikit-learn', 'XGBoost', 'LightGBM', 'Vision Transformers', 'YOLO', 'Self-supervised learning', 'Learning to rank', 'Clustering']],
+  ['Data and analytics', ['pandas', 'NumPy', 'Tableau', 'Amplitude', 'Matplotlib', 'MySQL', 'MongoDB']],
+  ['Web and mobile', ['React', 'Node.js', 'Express', 'Flask', 'FastAPI', 'Spring Boot', 'Tailwind CSS', 'Three.js', 'Android']],
+  ['Cloud and tools', ['AWS', 'SageMaker', 'Docker', 'Firebase', 'Git', 'GitHub CI', 'Postman', 'Stripe']],
+  ['Design', ['Figma', 'Canva', 'Rhino', 'Accessibility']],
+  ['Spoken', ['English', 'Hindi', 'Punjabi', 'French']],
 ];

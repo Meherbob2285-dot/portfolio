@@ -1,16 +1,35 @@
-# React + Vite
+# Meher Bob, portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Nine pastel bands, one per project, run through the whole page. React and Vite, no other runtime libraries.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+    npm install
+    npm run dev
 
-## React Compiler
+## Put it live
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+    npm run deploy
 
-## Expanding the ESLint configuration
+This builds the site and pushes it to the `gh-pages` branch, the same as before.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Change things
+
+| To change | Edit |
+| --- | --- |
+| Any text, project, job, skill or link | `src/data.js` |
+| Light and dark mode | `src/ui/Cord.jsx`, colours in `src/site.css` |
+| Résumé | replace `public/Bob_Meher_Resume.pdf`, keeping the name |
+| Photo | replace `public/meher-cutout.webp` (transparent background) |
+| Project drawings | `src/ui/Visual.jsx` |
+| Opening and project wall | `src/ui/Stage.jsx` |
+| How the scroll feels | `src/ui/flow.js` |
+| A project's demo | the matching file in `src/demos/` |
+| Project colours | `colour` and `deep` in `src/data.js` |
+| Type and base colours | the top of `src/site.css` |
+
+To add a project, add an entry to `projects` in `src/data.js`, a drawing with the same id in `Visual.jsx`, and a demo listed at the top of `src/views/Project.jsx`.
+
+Old links such as `#/project/kidshield` still work.
+
+Map outlines are from Natural Earth. City data comes from the Match & Go! project.
