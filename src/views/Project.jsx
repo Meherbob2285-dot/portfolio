@@ -1,6 +1,7 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { projects } from '../data'
 import Visual from '../ui/Visual'
+import { usePullOn } from '../ui/pull'
 import { useFlow, glideTo, place, clamp, topOf } from '../ui/flow'
 
 const demos = {
@@ -20,6 +21,7 @@ export default function Project({ p }) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
   useEffect(() => { place.at = projects.indexOf(p) }, [p])
   const head = useRef(null), nx = useRef(null)
+  usePullOn(nx, useCallback(() => { location.hash = next.id }, [next.id]))
   useFlow((y) => {
     if (!head.current) return
     head.current.style.setProperty('--s', clamp(y / head.current.offsetHeight).toFixed(3))
@@ -57,8 +59,8 @@ export default function Project({ p }) {
       {(p.shot || p.video) && <section className="wrap media">{p.shot && <a className="shot" href={p.live} target="_blank" rel="noreferrer"><img src={p.shot} alt={p.shotAlt} loading="lazy" /><span>{p.liveLabel}</span></a>}{p.video && <Video p={p} />}</section>}
       <section className="wrap split ends"><h2>Good to know</h2><div>{p.honest && <p>{p.honest}</p>}<ul className="tags">{p.tech.map((t) => <li key={t}>{t}</li>)}</ul></div></section>
 
-      <a className="next tone" ref={nx} href={`#${next.id}`} style={{ '--pc': next.colour, '--pd': next.deep }}>
-        <span className="wrap"><span><small>Next project</small><b>{next.name}</b><em>{next.line}</em></span><Visual id={next.id} /></span>
+      <a className="next tone" ref={nx} href={`#${next.id}`} style={{ '--pc': next.colour, '--pd': next.deep, viewTransitionName: `band-${next.id}` }}>
+        <span className="wrap"><span><small>Next project</small><b>{next.name}</b><em>{next.line}</em><span className="tug" aria-hidden="true"><i /><span>Keep scrolling to open</span></span></span><Visual id={next.id} /></span>
       </a>
     </article>
   )
