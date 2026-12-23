@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { projects } from '../data'
 import Visual from '../ui/Visual'
 import { usePull } from '../ui/pull'
@@ -14,6 +14,16 @@ const demos = {
   parceleye: lazy(() => import('../demos/ParcelEye')),
   ascenda: lazy(() => import('../demos/Ascenda')),
   codetwins: lazy(() => import('../demos/CodeTwins')),
+}
+
+// If a demo can't load or breaks, only the demo is replaced. The rest of the page stays.
+class Safe extends Component {
+  state = { broken: false }
+  static getDerivedStateFromError() { return { broken: true } }
+  render() {
+    if (!this.state.broken) return this.props.children
+    return <div className="stage wait"><p>The demo didn’t load. <button className="btn" onClick={() => location.reload()}>Load it again</button></p></div>
+  }
 }
 
 export default function Project({ p }) {
@@ -54,7 +64,7 @@ export default function Project({ p }) {
 
       <section className="demo wrap" id="demo">
         <div className="dhead"><h2>{p.demo}</h2><p>{p.demoLead}</p></div>
-        <Suspense fallback={<div className="stage wait">Setting up the demo…</div>}><Demo /></Suspense>
+        <Safe><Suspense fallback={<div className="stage wait">Setting up the demo…</div>}><Demo /></Suspense></Safe>
         <p className="note">{p.demoNote}</p>
       </section>
 
