@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { projects } from '../data'
 import Visual from '../ui/Visual'
-import { usePullOn } from '../ui/pull'
+import { usePull } from '../ui/pull'
 import { useFlow, glideTo, place, clamp, topOf } from '../ui/flow'
 
 const demos = {
@@ -19,9 +19,11 @@ const demos = {
 export default function Project({ p }) {
   const Demo = demos[p.id]
   const next = projects[(projects.indexOf(p) + 1) % projects.length]
+  const prev = projects[projects.indexOf(p) - 1] // above the first project is the list of all work
+  const up = prev ? prev.id : 'projects'
   useEffect(() => { place.at = projects.indexOf(p) }, [p])
-  const head = useRef(null), nx = useRef(null)
-  usePullOn(nx, useCallback(() => { location.hash = next.id }, [next.id]))
+  const head = useRef(null), nx = useRef(null), pv = useRef(null)
+  usePull(pv, nx, useCallback(() => { location.hash = up }, [up]), useCallback(() => { location.hash = next.id }, [next.id]))
   useFlow((y) => {
     if (!head.current) return
     head.current.style.setProperty('--s', clamp(y / head.current.offsetHeight).toFixed(3))
@@ -29,6 +31,9 @@ export default function Project({ p }) {
   })
   return (
     <article className="proj tone" style={{ '--pc': p.colour, '--pd': p.deep }}>
+      <div className="prev tone" ref={pv} aria-hidden="true" data-band={prev && `band-${prev.id}`} style={{ '--pc': (prev || p).colour, '--pd': (prev || p).deep }}>
+        <div className="wrap"><b>{prev ? prev.name : 'All work'}</b><span className="tug"><i /><span>{prev ? 'Keep scrolling up for the previous project' : 'Keep scrolling up to go back'}</span></span></div>
+      </div>
       <header className="phead" ref={head} style={{ viewTransitionName: `band-${p.id}` }}>
         <div className="wrap pin2">
           <div>

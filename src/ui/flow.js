@@ -25,7 +25,7 @@ export function glideTo(top, ms, hold = false) {
   if (still() || !time || far < 0.01) { scrollTo({ top: to, behavior: 'instant' }); held = false; return }
   const t0 = performance.now()
   const go = (now) => {
-    const t = Math.min(1, (now - t0) / time), e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
+    const t = Math.min(1, (now - t0) / time), e = hold ? (1 - Math.cos(Math.PI * t)) / 2 : t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2
     scrollTo({ top: from + (to - from) * e, behavior: 'instant' })
     gliding = t < 1 ? requestAnimationFrame(go) : 0
     if (t >= 1) held = false
